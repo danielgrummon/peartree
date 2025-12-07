@@ -1,0 +1,25 @@
+@if (!showGame()) {
+  <div class="hopper-home-container">
+    <button class="back-button" (click)="handleBackToArcade()">BACK TO ARCADE</button>
+
+    <div class="content">
+      <h1 class="game-title">HOPPER</h1>
+      <p class="subtitle">A CLASSIC ARCADE ADVENTURE</p>
+
+      <button class="start-button" (click)="startGame()">START GAME</button>
+
+      <div class="instructions">
+        <h2>HOW TO PLAY</h2>
+        <ul>
+          <li>↑ ↓ ← → or WASD to move</li>
+          <li>Get to all 5 goals at the top!</li>
+          <li>Avoid cars, snakes, and alligators</li>
+          <li>Ride logs and turtles across the water</li>
+          <li>Catch the pink frog for bonus points!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+} @else {
+  <app-hopper (exitGame)="showGame.set(false)"></app-hopper>
+}

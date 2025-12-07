@@ -1,0 +1,21 @@
+<div class="invaders-container">
+  @if (!gameStarted()) {
+    <div class="invaders-menu">
+      <button class="back-button" (click)="goBackToArcade()">← BACK TO ARCADE</button>
+
+      <h1 class="invaders-title">ALIEN INVADERS</h1>
+
+      <button class="start-button" (click)="startGame()">START GAME</button>
+
+      <div class="instructions">
+        <h2 class="instructions-title">CONTROLS</h2>
+        <div class="instruction-item">← → Arrow keys to move</div>
+        <div class="instruction-item">SPACEBAR to shoot</div>
+        <div class="instruction-item">Destroy all aliens to advance</div>
+      </div>
+    </div>
+  } @else {
+    <button class="exit-button" (click)="exitToMenu()">EXIT TO MENU</button>
+    <app-alien-invaders></app-alien-invaders>
+  }
+</div>

@@ -1,0 +1,44 @@
+@if (!showGame()) {
+  <div class="game-menu">
+    <button class="back-button" (click)="onBackToArcade()">← BACK TO ARCADE</button>
+
+    <div class="menu-content">
+      <h1 class="game-title">SPACE ROCKS</h1>
+      <p class="game-subtitle">Classic Arcade Game</p>
+
+      <button class="start-button" (click)="startGame()">START GAME</button>
+
+      <div class="controls-box">
+        <h2 class="controls-heading">CONTROLS</h2>
+        <div class="controls-list">
+          <div class="control-item">
+            <span class="key">↑ / W</span>
+            <span class="action">Thrust</span>
+          </div>
+          <div class="control-item">
+            <span class="key">← / A</span>
+            <span class="action">Rotate Left</span>
+          </div>
+          <div class="control-item">
+            <span class="key">→ / D</span>
+            <span class="action">Rotate Right</span>
+          </div>
+          <div class="control-item">
+            <span class="key">SPACE</span>
+            <span class="action">Fire</span>
+          </div>
+          <div class="control-item">
+            <span class="key">P</span>
+            <span class="action">Pause</span>
+          </div>
+          <div class="control-item">
+            <span class="key">ESC</span>
+            <span class="action">Exit to Menu</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+} @else {
+  <app-space-rocks (exitGame)="exitGame()"></app-space-rocks>
+}

@@ -1,0 +1,25 @@
+<div class="game-container">
+  <div class="sidebar">
+    <div class="stat-item">
+      <div class="stat-label">SCORE</div>
+      <div class="stat-value">{{ score() }}</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-label">LIVES</div>
+      <div class="stat-value">{{ lives() }}</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-label">LEVEL</div>
+      <div class="stat-value">{{ level() }}</div>
+    </div>
+    <div class="controls">
+      <button class="control-button" (click)="togglePause()" [disabled]="gameOver()">
+        {{ paused() ? 'RESUME' : 'PAUSE' }}
+      </button>
+      <button class="control-button" (click)="restartGame()">RESTART</button>
+    </div>
+  </div>
+  <div class="canvas-wrapper">
+    <canvas #gameCanvas></canvas>
+  </div>
+</div>

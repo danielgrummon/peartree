@@ -1,0 +1,88 @@
+.arcade-menu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: #000000;
+  padding: 2rem;
+}
+
+.arcade-title {
+  font-size: 48px;
+  font-weight: bold;
+  color: #FF00FF;
+  letter-spacing: 8px;
+  margin-bottom: 3rem;
+  text-shadow: 0 0 20px #FF00FF, 0 0 40px #FF00FF, 0 0 60px #FF00FF;
+  animation: arcadeGlow 2s infinite alternate;
+}
+
+@keyframes arcadeGlow {
+  from {
+    text-shadow: 0 0 20px #FF00FF, 0 0 40px #FF00FF, 0 0 60px #FF00FF;
+  }
+  to {
+    text-shadow: 0 0 30px #FF00FF, 0 0 60px #FF00FF, 0 0 90px #FF00FF;
+  }
+}
+
+.game-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.game-button {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem 3rem;
+  font-size: 24px;
+  font-weight: bold;
+  font-family: 'Courier New', monospace;
+  background: linear-gradient(135deg, #00FFFF 0%, #00CCCC 100%);
+  color: #000000;
+  border: 3px solid #00FFFF;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+  letter-spacing: 2px;
+}
+
+.game-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 30px rgba(0, 255, 255, 0.8), 0 0 50px rgba(0, 255, 255, 0.6);
+  background: linear-gradient(135deg, #00FFFF 0%, #00DDDD 100%);
+}
+
+.game-button:active {
+  transform: scale(0.95);
+}
+
+.game-icon {
+  font-size: 32px;
+  filter: drop-shadow(0 0 5px #00FFFF);
+}
+
+.game-name {
+  font-size: 24px;
+}
+
+.footer-text {
+  font-size: 14px;
+  color: #00FFFF;
+  letter-spacing: 2px;
+  animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}

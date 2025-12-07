@@ -1,0 +1,38 @@
+@if (selectedGame() === null) {
+  <div class="arcade-menu">
+    <h1 class="arcade-title">ARCADE GAMES</h1>
+    <div class="game-list">
+      <button class="game-button" (click)="selectGame('space-rocks')">
+        <span class="game-icon">🪨</span>
+        <span class="game-name">SPACE ROCKS</span>
+      </button>
+      <button class="game-button" (click)="selectGame('alien-invaders')">
+        <span class="game-icon">👾</span>
+        <span class="game-name">ALIEN INVADERS</span>
+      </button>
+      <button class="game-button" (click)="selectGame('bustout')">
+        <span class="game-icon">🧱</span>
+        <span class="game-name">BUSTOUT</span>
+      </button>
+      <button class="game-button" (click)="selectGame('hopper')">
+        <span class="game-icon">🐸</span>
+        <span class="game-name">HOPPER</span>
+      </button>
+      <button class="game-button" (click)="selectGame('snake')">
+        <span class="game-icon">🐍</span>
+        <span class="game-name">SNAKE</span>
+      </button>
+    </div>
+    <p class="footer-text">SELECT A GAME TO START</p>
+  </div>
+} @else if (selectedGame() === 'space-rocks') {
+  <app-space-rocks-home (backToArcade)="backToArcade()"></app-space-rocks-home>
+} @else if (selectedGame() === 'alien-invaders') {
+  <app-alien-invaders-home (backToArcade)="backToArcade()"></app-alien-invaders-home>
+} @else if (selectedGame() === 'bustout') {
+  <app-bustout-home (backToArcade)="backToArcade()"></app-bustout-home>
+} @else if (selectedGame() === 'hopper') {
+  <app-hopper-home (backToArcade)="backToArcade()"></app-hopper-home>
+} @else if (selectedGame() === 'snake') {
+  <app-snake-home (backToArcade)="backToArcade()"></app-snake-home>
+} 

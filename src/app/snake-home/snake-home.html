@@ -1,0 +1,33 @@
+@if (!showGame()) {
+  <div class="snake-landing">
+    <div class="animated-background"></div>
+    <div class="content">
+      <div class="snake-emoji">🐍</div>
+      <h1 class="game-title">SNAKE GAME</h1>
+      <button class="play-button" (click)="playGame()">PLAY GAME</button>
+      <div class="features">
+        <div class="feature">
+          <span class="feature-icon">🎮</span>
+          <span class="feature-text">Classic Gameplay</span>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">🔊</span>
+          <span class="feature-text">Sound Effects</span>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">🏆</span>
+          <span class="feature-text">High Scores</span>
+        </div>
+      </div>
+      <div class="instructions">
+        <h3>HOW TO PLAY</h3>
+        <p>🎯 Arrow Keys or WASD to move</p>
+        <p>⏸️ Space or P to pause</p>
+      </div>
+      <button class="back-button" (click)="handleBackToArcade()">BACK TO ARCADE</button>
+    </div>
+  </div>
+} @else {
+  <app-snake />
+  <button class="back-button-game" (click)="handleBackToArcade()">BACK TO ARCADE</button>
+}

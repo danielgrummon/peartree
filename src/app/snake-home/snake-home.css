@@ -1,0 +1,246 @@
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.snake-landing {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.animated-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    circle at 30% 50%,
+    rgba(0, 255, 255, 0.1) 0%,
+    transparent 50%
+  );
+  animation: rotate-bg 10s linear infinite;
+}
+
+@keyframes rotate-bg {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  padding: 2rem;
+}
+
+.snake-emoji {
+  font-size: 6rem;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.game-title {
+  font-size: 3.5rem;
+  font-weight: bold;
+  color: #00ffff;
+  text-shadow: 0 0 20px #00ffff;
+  animation: glow 2s ease-in-out infinite;
+  letter-spacing: 0.3rem;
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    text-shadow: 0 0 20px #00ffff, 0 0 40px #00ffff;
+  }
+  50% {
+    text-shadow: 0 0 30px #00ffff, 0 0 60px #00ffff, 0 0 80px #00ffff;
+  }
+}
+
+.play-button {
+  background: linear-gradient(135deg, #00ff87 0%, #60efff 100%);
+  border: none;
+  border-radius: 3rem;
+  padding: 1.5rem 4rem;
+  font-size: 2rem;
+  font-weight: bold;
+  color: #000000;
+  cursor: pointer;
+  letter-spacing: 0.2rem;
+  box-shadow: 0 0 30px rgba(0, 255, 135, 0.5);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.play-button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.play-button:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.play-button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 50px rgba(0, 255, 135, 0.8);
+}
+
+.features {
+  display: flex;
+  gap: 3rem;
+  margin-top: 1rem;
+}
+
+.feature {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.feature-icon {
+  font-size: 2rem;
+}
+
+.feature-text {
+  font-size: 1rem;
+  color: #60efff;
+}
+
+.instructions {
+  background: rgba(15, 52, 96, 0.6);
+  backdrop-filter: blur(10px);
+  border: 2px solid #00ffff;
+  border-radius: 1rem;
+  padding: 2rem 3rem;
+  text-align: center;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+}
+
+.instructions h3 {
+  font-size: 1.5rem;
+  color: #00ffff;
+  margin-bottom: 1rem;
+  letter-spacing: 0.2rem;
+}
+
+.instructions p {
+  font-size: 1.1rem;
+  color: #60efff;
+  margin: 0.5rem 0;
+}
+
+.back-button {
+  background: linear-gradient(135deg, #00ff87 0%, #00d9ff 100%);
+  border: none;
+  border-radius: 0.5rem;
+  padding: 1rem 2rem;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #000000;
+  cursor: pointer;
+  letter-spacing: 0.1rem;
+  transition: all 0.3s ease;
+}
+
+.back-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(0, 255, 135, 0.6);
+}
+
+.back-button-game {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 1000;
+  background: linear-gradient(135deg, #00ff87 0%, #00d9ff 100%);
+  border: none;
+  border-radius: 0.5rem;
+  padding: 1rem 2rem;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #000000;
+  cursor: pointer;
+  letter-spacing: 0.1rem;
+  transition: all 0.3s ease;
+}
+
+.back-button-game:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(0, 255, 135, 0.6);
+}
+
+@media screen and (max-width: 650px) {
+  .snake-emoji {
+    font-size: 4rem;
+  }
+
+  .game-title {
+    font-size: 2.5rem;
+  }
+
+  .play-button {
+    padding: 1rem 3rem;
+    font-size: 1.5rem;
+  }
+
+  .features {
+    gap: 1.5rem;
+  }
+
+  .feature-icon {
+    font-size: 1.5rem;
+  }
+
+  .feature-text {
+    font-size: 0.9rem;
+  }
+
+  .instructions {
+    padding: 1.5rem 2rem;
+  }
+
+  .instructions h3 {
+    font-size: 1.2rem;
+  }
+
+  .instructions p {
+    font-size: 0.9rem;
+  }
+}

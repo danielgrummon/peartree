@@ -1,0 +1,31 @@
+@if (!gameActive()) {
+  <div class="home-screen">
+    <div class="content-wrapper">
+      <h1 class="game-title">SUPER BUSTOUT</h1>
+      <p class="subtitle">Classic Arcade Action</p>
+
+      <button class="start-button" (click)="startGame()">START GAME</button>
+
+      <div class="instructions">
+        <h2>HOW TO PLAY</h2>
+        <ul>
+          <li><span class="arrow">→</span> Move paddle with <kbd>Arrow Keys</kbd> or <kbd>A</kbd>/<kbd>D</kbd></li>
+          <li><span class="arrow">→</span> Move paddle with <kbd>Mouse</kbd></li>
+          <li><span class="arrow">→</span> Press <kbd>SPACE</kbd> to launch ball</li>
+          <li><span class="arrow">→</span> Break all bricks to advance levels</li>
+          <li><span class="arrow">→</span> Press <kbd>R</kbd> to restart when game over</li>
+        </ul>
+      </div>
+
+      <div class="game-info">
+        <p><strong>Lives:</strong> 5</p>
+        <p><strong>Starting Level:</strong> 1</p>
+      </div>
+    </div>
+  </div>
+} @else {
+  <div class="game-screen">
+    <button class="exit-button" (click)="exitToMenu()">EXIT TO MENU</button>
+    <app-bustout></app-bustout>
+  </div>
+}

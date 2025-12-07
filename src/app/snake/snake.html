@@ -1,0 +1,83 @@
+<div
+  class="game-board"
+  [style.width.px]="gridWidth() * GRID_SIZE"
+  [style.height.px]="gridHeight() * GRID_SIZE"
+>
+  <div class="scanline"></div>
+
+  @for (segment of snake(); track $index) {
+    <div
+      class="snake-segment"
+      [class.snake-head]="$index === 0"
+      [style.left.px]="segment.x * GRID_SIZE"
+      [style.top.px]="segment.y * GRID_SIZE"
+      [style.width.px]="GRID_SIZE"
+      [style.height.px]="GRID_SIZE"
+    ></div>
+  }
+
+  <div
+    class="apple"
+    [style.left.px]="apple().x * GRID_SIZE"
+    [style.top.px]="apple().y * GRID_SIZE"
+    [style.width.px]="GRID_SIZE"
+    [style.height.px]="GRID_SIZE"
+  >
+    🍎
+  </div>
+
+  @if (gameState() === GameState.PLAYING) {
+    <div class="score-display">
+      <div class="score-label">SCORE</div>
+      <div class="score-value">{{ score() }}</div>
+      @if (highScore() > 0) {
+        <div class="high-score-label">HIGH</div>
+        <div class="high-score-value">{{ highScore() }}</div>
+      }
+    </div>
+  }
+
+  @if (gameState() === GameState.READY) {
+    <div class="overlay">
+      <div class="overlay-content">
+        <h1>SNAKE GAME</h1>
+        <div class="instructions">
+          <p>🎯 Arrow Keys or WASD to move</p>
+          <p>⏸️ Space or P to pause</p>
+        </div>
+        @if (highScore() > 0) {
+          <div class="high-score">HIGH SCORE: {{ highScore() }}</div>
+        }
+        <p class="start-prompt">Press SPACE or ENTER to start</p>
+      </div>
+    </div>
+  }
+
+  @if (gameState() === GameState.PAUSED) {
+    <div class="overlay">
+      <div class="overlay-content">
+        <h1>PAUSED</h1>
+        <p class="start-prompt">Press SPACE or P to resume</p>
+      </div>
+    </div>
+  }
+
+  @if (gameState() === GameState.GAME_OVER) {
+    <div class="overlay">
+      <div class="overlay-content">
+        <h1>GAME OVER</h1>
+        <div class="final-score">SCORE: {{ score() }}</div>
+        @if (isNewHighScore()) {
+          <div class="new-high-score">
+            <span class="trophy">🏆</span>
+            <span>NEW HIGH SCORE!</span>
+            <span class="trophy">🏆</span>
+          </div>
+        } @else if (highScore() > 0) {
+          <div class="high-score">HIGH SCORE: {{ highScore() }}</div>
+        }
+        <p class="start-prompt">Press SPACE or ENTER to restart</p>
+      </div>
+    </div>
+  }
+</div>
