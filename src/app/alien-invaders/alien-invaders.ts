@@ -463,6 +463,19 @@ export class AlienInvaders implements OnInit, OnDestroy {
         }
       }
     }
+
+    // Invaders vs barriers - destroy barrier segments when invaders reach them
+    for (let invader of this.invaders) {
+      if (invader.alive) {
+        for (let barrier of this.barriers) {
+          for (let segment of barrier.segments) {
+            if (segment.health > 0 && this.checkCollision(invader, segment)) {
+              segment.health = 0;
+            }
+          }
+        }
+      }
+    }
   }
 
   private checkCollision(obj1: GameObject, obj2: GameObject): boolean {

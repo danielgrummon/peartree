@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Bustout } from '../bustout/bustout';
 
@@ -10,6 +10,7 @@ import { Bustout } from '../bustout/bustout';
   styleUrl: './bustout-home.css'
 })
 export class BustoutHome {
+  backToArcade = output<void>();
   gameActive = signal(false);
 
   startGame(): void {
@@ -18,5 +19,9 @@ export class BustoutHome {
 
   exitToMenu(): void {
     this.gameActive.set(false);
+  }
+
+  goBackToArcade(): void {
+    this.backToArcade.emit();
   }
 }
