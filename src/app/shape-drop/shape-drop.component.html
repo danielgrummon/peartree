@@ -1,0 +1,73 @@
+<div class="shape-drop-container">
+  <div class="game-header">
+    <h1 class="game-title">SHAPE DROP</h1>
+    <div class="retro-line"></div>
+  </div>
+
+  <div class="game-wrapper">
+    <div class="game-board-container">
+      <canvas
+        id="shape-drop-canvas"
+        [width]="COLS * BLOCK_SIZE"
+        [height]="ROWS * BLOCK_SIZE"
+      ></canvas>
+
+      @if (gameOver()) {
+        <div class="game-overlay">
+          <div class="game-over-text">GAME OVER</div>
+          <button class="retro-button" (click)="restart()">RESTART</button>
+        </div>
+      }
+
+      @if (isPaused() && !gameOver()) {
+        <div class="game-overlay">
+          <div class="paused-text">PAUSED</div>
+          <div class="pause-hint">Press P to Resume</div>
+        </div>
+      }
+    </div>
+
+    <div class="game-info">
+      <div class="info-panel">
+        <div class="info-label">SCORE</div>
+        <div class="info-value">{{ score() }}</div>
+      </div>
+
+      <div class="info-panel">
+        <div class="info-label">LEVEL</div>
+        <div class="info-value">{{ level() }}</div>
+      </div>
+
+      <div class="info-panel">
+        <div class="info-label">LINES</div>
+        <div class="info-value">{{ lines() }}</div>
+      </div>
+
+      <div class="controls-panel">
+        <div class="controls-title">CONTROLS</div>
+        <div class="control-item">
+          <span class="control-key">←→</span>
+          <span class="control-desc">Move</span>
+        </div>
+        <div class="control-item">
+          <span class="control-key">↑/SPACE</span>
+          <span class="control-desc">Rotate</span>
+        </div>
+        <div class="control-item">
+          <span class="control-key">↓</span>
+          <span class="control-desc">Soft Drop</span>
+        </div>
+        <div class="control-item">
+          <span class="control-key">ENTER</span>
+          <span class="control-desc">Hard Drop</span>
+        </div>
+        <div class="control-item">
+          <span class="control-key">P</span>
+          <span class="control-desc">Pause</span>
+        </div>
+      </div>
+
+      <button class="retro-button" (click)="restart()">RESTART</button>
+    </div>
+  </div>
+</div>

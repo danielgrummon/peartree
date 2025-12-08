@@ -1,0 +1,317 @@
+/* Oogie Boogie inspired color palette */
+:host {
+  --oogie-black: #000000;
+  --oogie-dark-green: #1a3a1a;
+  --oogie-green: #32CD32;
+  --oogie-lime: #7FFF00;
+  --oogie-purple: #8B008B;
+  --oogie-dark-purple: #4B0082;
+  --oogie-gold: #FFD700;
+  --oogie-burlap: #8B7355;
+  --scanline-opacity: 0.1;
+}
+
+.shape-drop-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #0a0a0a 0%, #1a1a2e 100%);
+  padding: 20px;
+  font-family: 'Courier New', monospace;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Retro scanline effect */
+.shape-drop-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.15),
+    rgba(0, 0, 0, 0.15) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* CRT screen glow */
+.shape-drop-container::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse at center, transparent 0%, rgba(0, 0, 0, 0.5) 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.game-header {
+  text-align: center;
+  margin-bottom: 30px;
+  z-index: 3;
+  position: relative;
+}
+
+.game-title {
+  font-size: 4rem;
+  font-weight: bold;
+  color: var(--oogie-lime);
+  text-shadow:
+    0 0 10px var(--oogie-lime),
+    0 0 20px var(--oogie-green),
+    0 0 30px var(--oogie-green),
+    3px 3px 0px var(--oogie-dark-purple);
+  letter-spacing: 0.5rem;
+  margin: 0;
+  animation: flicker 3s infinite alternate;
+}
+
+@keyframes flicker {
+  0%, 100% {
+    opacity: 1;
+  }
+  41%, 43% {
+    opacity: 0.8;
+  }
+  45%, 55% {
+    opacity: 1;
+  }
+  57% {
+    opacity: 0.9;
+  }
+}
+
+.retro-line {
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--oogie-lime),
+    var(--oogie-purple),
+    var(--oogie-lime),
+    transparent
+  );
+  margin-top: 10px;
+  box-shadow: 0 0 10px var(--oogie-green);
+}
+
+.game-wrapper {
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+  z-index: 3;
+  position: relative;
+}
+
+.game-board-container {
+  position: relative;
+  border: 4px solid var(--oogie-lime);
+  box-shadow:
+    0 0 20px var(--oogie-lime),
+    inset 0 0 20px rgba(127, 255, 0, 0.2);
+  background: var(--oogie-black);
+}
+
+#shape-drop-canvas {
+  display: block;
+  background: var(--oogie-black);
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.game-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.game-over-text,
+.paused-text {
+  font-size: 3rem;
+  font-weight: bold;
+  color: var(--oogie-lime);
+  text-shadow:
+    0 0 10px var(--oogie-lime),
+    0 0 20px var(--oogie-green),
+    3px 3px 0px var(--oogie-purple);
+  animation: pulse 1s infinite;
+}
+
+.pause-hint {
+  font-size: 1.2rem;
+  color: var(--oogie-gold);
+  text-shadow: 0 0 5px var(--oogie-gold);
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.05);
+  }
+}
+
+.game-info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 250px;
+}
+
+.info-panel {
+  background: var(--oogie-dark-green);
+  border: 3px solid var(--oogie-green);
+  padding: 15px;
+  text-align: center;
+  box-shadow:
+    0 0 10px var(--oogie-green),
+    inset 0 0 10px rgba(50, 205, 50, 0.2);
+}
+
+.info-label {
+  font-size: 1rem;
+  color: var(--oogie-lime);
+  font-weight: bold;
+  margin-bottom: 5px;
+  letter-spacing: 0.2rem;
+  text-shadow: 0 0 5px var(--oogie-lime);
+}
+
+.info-value {
+  font-size: 2.5rem;
+  color: var(--oogie-gold);
+  font-weight: bold;
+  text-shadow:
+    0 0 10px var(--oogie-gold),
+    2px 2px 0px var(--oogie-purple);
+  font-family: 'Courier New', monospace;
+}
+
+.controls-panel {
+  background: var(--oogie-dark-purple);
+  border: 3px solid var(--oogie-purple);
+  padding: 15px;
+  box-shadow:
+    0 0 10px var(--oogie-purple),
+    inset 0 0 10px rgba(139, 0, 139, 0.2);
+}
+
+.controls-title {
+  font-size: 1rem;
+  color: var(--oogie-lime);
+  font-weight: bold;
+  margin-bottom: 10px;
+  letter-spacing: 0.2rem;
+  text-align: center;
+  text-shadow: 0 0 5px var(--oogie-lime);
+}
+
+.control-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 8px 0;
+  font-size: 0.9rem;
+}
+
+.control-key {
+  color: var(--oogie-gold);
+  font-weight: bold;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 3px 8px;
+  border: 1px solid var(--oogie-gold);
+  border-radius: 3px;
+  box-shadow: 0 0 5px var(--oogie-gold);
+  min-width: 80px;
+  text-align: center;
+}
+
+.control-desc {
+  color: var(--oogie-lime);
+  text-shadow: 0 0 3px var(--oogie-green);
+}
+
+.retro-button {
+  background: var(--oogie-green);
+  border: 3px solid var(--oogie-lime);
+  color: var(--oogie-black);
+  font-size: 1.2rem;
+  font-weight: bold;
+  padding: 12px 30px;
+  cursor: pointer;
+  font-family: 'Courier New', monospace;
+  letter-spacing: 0.2rem;
+  box-shadow:
+    0 0 10px var(--oogie-lime),
+    inset 0 0 10px rgba(127, 255, 0, 0.3);
+  transition: all 0.2s;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.retro-button:hover {
+  background: var(--oogie-lime);
+  box-shadow:
+    0 0 20px var(--oogie-lime),
+    inset 0 0 20px rgba(127, 255, 0, 0.5);
+  transform: scale(1.05);
+}
+
+.retro-button:active {
+  transform: scale(0.98);
+  box-shadow:
+    0 0 15px var(--oogie-green),
+    inset 0 0 15px rgba(50, 205, 50, 0.3);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .game-wrapper {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .game-title {
+    font-size: 2.5rem;
+  }
+
+  .game-info {
+    width: 100%;
+    max-width: 300px;
+  }
+}
+
+/* Retro phosphor glow effect on the game board */
+.game-board-container {
+  animation: phosphor-glow 2s infinite alternate;
+}
+
+@keyframes phosphor-glow {
+  0% {
+    filter: brightness(1);
+  }
+  100% {
+    filter: brightness(1.05);
+  }
+}

@@ -1,0 +1,26 @@
+@if (!showGame()) {
+  <div class="shape-drop-home-container">
+    <button class="back-button" (click)="handleBackToArcade()">BACK TO ARCADE</button>
+
+    <div class="content">
+      <h1 class="game-title">SHAPE DROP</h1>
+      <p class="subtitle">CLASSIC BLOCK PUZZLE GAME</p>
+
+      <button class="start-button" (click)="startGame()">START GAME</button>
+
+      <div class="instructions">
+        <h2>HOW TO PLAY</h2>
+        <ul>
+          <li>← → Arrow Keys to move blocks</li>
+          <li>↑ or SPACE to rotate</li>
+          <li>↓ for soft drop</li>
+          <li>ENTER for hard drop</li>
+          <li>P to pause</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+} @else {
+  <app-shape-drop></app-shape-drop>
+  <button class="exit-button" (click)="handleBackToArcade()">EXIT TO MENU</button>
+}
