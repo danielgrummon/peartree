@@ -1,13 +1,69 @@
+/* Oogie Boogie Blacklight UV Color Palette */
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+  --oogie-black: #0a0a0a;
+  --oogie-purple: #9D00FF;
+  --oogie-dark-purple: #6B00B3;
+  --oogie-violet: #BF00FF;
+  --oogie-blue: #00F0FF;
+  --oogie-electric-blue: #0080FF;
+  --oogie-green: #00FF41;
+  --oogie-lime: #7FFF00;
+  --oogie-red: #FF0055;
+  --oogie-pink: #FF00AA;
+  --oogie-gold: #FFD700;
+}
+
 .game-menu {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   min-height: 100vh;
-  background: #000000;
+  background: radial-gradient(ellipse at center, #1a0033 0%, #000000 100%);
   padding: 2rem;
   animation: fadeIn 1s ease-in;
   position: relative;
+  overflow: hidden;
+}
+
+/* UV Blacklight glow effect */
+.game-menu::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    circle at 30% 20%,
+    rgba(157, 0, 255, 0.1) 0%,
+    transparent 50%
+  ),
+  radial-gradient(
+    circle at 70% 80%,
+    rgba(0, 240, 255, 0.08) 0%,
+    transparent 50%
+  ),
+  radial-gradient(
+    circle at 50% 50%,
+    rgba(0, 255, 65, 0.05) 0%,
+    transparent 60%
+  );
+  pointer-events: none;
+  z-index: 1;
+  animation: uvPulse 8s ease-in-out infinite;
+}
+
+@keyframes uvPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
 }
 
 @keyframes fadeIn {
@@ -23,23 +79,34 @@
   position: absolute;
   top: 20px;
   left: 20px;
-  padding: 12px 24px;
+  background: rgba(10, 10, 10, 0.8);
+  color: var(--oogie-green);
+  border: 3px solid var(--oogie-purple);
+  border-radius: 10px;
+  padding: 10px 20px;
   font-size: 16px;
   font-weight: bold;
   font-family: 'Courier New', monospace;
-  background: linear-gradient(135deg, #00FF00 0%, #00AA00 100%);
-  color: #000000;
-  border: 3px solid #00FF00;
-  border-radius: 8px;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 0 15px rgba(0, 255, 0, 0.5);
+  box-shadow:
+    0 0 20px var(--oogie-purple),
+    0 0 30px var(--oogie-violet),
+    inset 0 0 15px rgba(157, 0, 255, 0.2);
   letter-spacing: 1px;
+  z-index: 10;
 }
 
 .back-button:hover {
   transform: scale(1.05);
-  box-shadow: 0 0 25px rgba(0, 255, 0, 0.8);
+  background: rgba(20, 0, 40, 0.9);
+  border-color: var(--oogie-blue);
+  color: var(--oogie-blue);
+  box-shadow:
+    0 0 30px var(--oogie-blue),
+    0 0 50px var(--oogie-electric-blue),
+    0 0 70px var(--oogie-purple),
+    inset 0 0 25px rgba(0, 240, 255, 0.3);
 }
 
 .back-button:active {
@@ -51,54 +118,112 @@
   flex-direction: column;
   align-items: center;
   gap: 2rem;
+  position: relative;
+  z-index: 10;
 }
 
 .game-title {
   font-size: 72px;
   font-weight: bold;
-  color: #00FF00;
+  color: var(--oogie-violet);
   letter-spacing: 8px;
   margin: 0;
-  text-shadow: 0 0 20px #00FF00, 0 0 40px #00FF00;
-  animation: glow 2s infinite alternate;
+  font-family: 'Courier New', monospace;
+  text-shadow:
+    0 0 20px var(--oogie-purple),
+    0 0 40px var(--oogie-violet),
+    0 0 60px var(--oogie-blue),
+    0 0 80px var(--oogie-green),
+    0 0 100px var(--oogie-purple);
+  animation: blacklightGlow 4s ease-in-out infinite;
 }
 
-@keyframes glow {
-  from {
-    text-shadow: 0 0 20px #00FF00, 0 0 40px #00FF00;
+@keyframes blacklightGlow {
+  0% {
+    color: var(--oogie-violet);
+    text-shadow:
+      0 0 20px var(--oogie-purple),
+      0 0 40px var(--oogie-violet),
+      0 0 60px var(--oogie-blue),
+      0 0 80px var(--oogie-green),
+      0 0 100px var(--oogie-purple);
   }
-  to {
-    text-shadow: 0 0 30px #00FF00, 0 0 60px #00FF00;
+  25% {
+    color: var(--oogie-blue);
+    text-shadow:
+      0 0 20px var(--oogie-blue),
+      0 0 40px var(--oogie-electric-blue),
+      0 0 60px var(--oogie-green),
+      0 0 80px var(--oogie-purple),
+      0 0 100px var(--oogie-blue);
+  }
+  50% {
+    color: var(--oogie-green);
+    text-shadow:
+      0 0 20px var(--oogie-green),
+      0 0 40px var(--oogie-lime),
+      0 0 60px var(--oogie-blue),
+      0 0 80px var(--oogie-pink),
+      0 0 100px var(--oogie-green);
+  }
+  75% {
+    color: var(--oogie-pink);
+    text-shadow:
+      0 0 20px var(--oogie-red),
+      0 0 40px var(--oogie-pink),
+      0 0 60px var(--oogie-purple),
+      0 0 80px var(--oogie-blue),
+      0 0 100px var(--oogie-pink);
+  }
+  100% {
+    color: var(--oogie-violet);
+    text-shadow:
+      0 0 20px var(--oogie-purple),
+      0 0 40px var(--oogie-violet),
+      0 0 60px var(--oogie-blue),
+      0 0 80px var(--oogie-green),
+      0 0 100px var(--oogie-purple);
   }
 }
 
 .game-subtitle {
   font-size: 20px;
-  color: #8B4513;
+  color: var(--oogie-gold);
   letter-spacing: 4px;
   margin: 0;
+  font-family: 'Courier New', monospace;
+  text-shadow: 0 0 10px var(--oogie-gold);
 }
 
 .start-button {
+  background: rgba(10, 10, 10, 0.8);
+  color: var(--oogie-green);
+  border: 3px solid var(--oogie-purple);
   padding: 20px 60px;
   font-size: 24px;
   font-weight: bold;
   font-family: 'Courier New', monospace;
-  background: #00FF00;
-  color: #000000;
-  border: 4px solid #00AA00;
-  border-radius: 10px;
   cursor: pointer;
+  border-radius: 10px;
+  box-shadow:
+    0 0 20px var(--oogie-purple),
+    0 0 30px var(--oogie-violet),
+    inset 0 0 15px rgba(157, 0, 255, 0.2);
   transition: all 0.3s ease;
-  box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
   letter-spacing: 2px;
   margin: 1rem 0;
 }
 
 .start-button:hover {
-  background: #00DD00;
   transform: scale(1.1);
-  box-shadow: 0 0 30px rgba(0, 255, 0, 0.8), 0 0 50px rgba(0, 255, 0, 0.6);
+  background: rgba(20, 0, 40, 0.9);
+  border-color: var(--oogie-blue);
+  color: var(--oogie-blue);
+  box-shadow:
+    0 0 30px var(--oogie-blue),
+    0 0 50px var(--oogie-electric-blue),
+    0 0 70px var(--oogie-purple),
+    inset 0 0 25px rgba(0, 240, 255, 0.3);
 }
 
 .start-button:active {
@@ -106,20 +231,25 @@
 }
 
 .controls-box {
-  border: 2px solid #00FF00;
-  background: rgba(0, 255, 0, 0.05);
+  background: rgba(75, 0, 130, 0.3);
+  border: 2px solid var(--oogie-purple);
   padding: 30px;
   border-radius: 10px;
+  box-shadow:
+    0 0 20px rgba(157, 0, 255, 0.3),
+    inset 0 0 20px rgba(157, 0, 255, 0.1);
   max-width: 500px;
   width: 100%;
 }
 
 .controls-heading {
   font-size: 20px;
-  color: #00FF00;
+  color: var(--oogie-lime);
   letter-spacing: 4px;
   margin: 0 0 1.5rem 0;
   text-align: center;
+  font-family: 'Courier New', monospace;
+  text-shadow: 0 0 10px var(--oogie-lime);
 }
 
 .controls-list {
@@ -135,18 +265,22 @@
 }
 
 .key {
-  background: #333333;
-  color: #00FF00;
+  background: rgba(10, 10, 10, 0.8);
+  color: var(--oogie-blue);
+  border: 1px solid var(--oogie-purple);
   padding: 8px 16px;
   border-radius: 5px;
   font-weight: bold;
   min-width: 80px;
   text-align: center;
   font-size: 14px;
+  font-family: 'Courier New', monospace;
+  box-shadow: 0 0 5px var(--oogie-purple);
 }
 
 .action {
-  color: #CCCCCC;
+  color: var(--oogie-gold);
   font-size: 16px;
   min-width: 120px;
+  font-family: 'Courier New', monospace;
 }

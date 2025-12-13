@@ -1,41 +1,102 @@
+/* Oogie Boogie Blacklight UV Color Palette */
 :host {
     display: block;
     width: 100%;
     height: 100%;
+    --oogie-black: #0a0a0a;
+    --oogie-purple: #9D00FF;
+    --oogie-dark-purple: #6B00B3;
+    --oogie-violet: #BF00FF;
+    --oogie-blue: #00F0FF;
+    --oogie-electric-blue: #0080FF;
+    --oogie-green: #00FF41;
+    --oogie-lime: #7FFF00;
+    --oogie-red: #FF0055;
+    --oogie-pink: #FF00AA;
+    --oogie-gold: #FFD700;
 }
 
 .home-screen {
     width: 100%;
     height: 100%;
-    background: #000;
+    min-height: 100vh;
+    background: radial-gradient(ellipse at center, #1a0033 0%, #000000 100%);
     display: flex;
     justify-content: center;
     align-items: center;
     padding: 2rem;
     position: relative;
+    overflow: hidden;
+}
+
+/* UV Blacklight glow effect */
+.home-screen::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(
+        circle at 30% 20%,
+        rgba(157, 0, 255, 0.1) 0%,
+        transparent 50%
+    ),
+    radial-gradient(
+        circle at 70% 80%,
+        rgba(0, 240, 255, 0.08) 0%,
+        transparent 50%
+    ),
+    radial-gradient(
+        circle at 50% 50%,
+        rgba(0, 255, 65, 0.05) 0%,
+        transparent 60%
+    );
+    pointer-events: none;
+    z-index: 1;
+    animation: uvPulse 8s ease-in-out infinite;
+}
+
+@keyframes uvPulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
 }
 
 .back-button {
     position: absolute;
     top: 2rem;
     left: 2rem;
-    background: rgba(216, 80, 80, 0.2);
-    border: 2px solid #D85050;
-    color: #FFF;
+    background: rgba(10, 10, 10, 0.8);
+    color: var(--oogie-green);
+    border: 3px solid var(--oogie-purple);
+    border-radius: 10px;
     padding: 0.75rem 1.5rem;
     font-size: 0.875rem;
     font-family: 'Courier New', monospace;
     font-weight: bold;
     cursor: pointer;
-    border-radius: 5px;
     transition: all 0.3s ease;
+    box-shadow:
+        0 0 20px var(--oogie-purple),
+        0 0 30px var(--oogie-violet),
+        inset 0 0 15px rgba(157, 0, 255, 0.2);
     z-index: 10;
 }
 
 .back-button:hover {
-    background: rgba(216, 80, 80, 0.4);
-    box-shadow: 0 0 15px #D85050;
     transform: scale(1.05);
+    background: rgba(20, 0, 40, 0.9);
+    border-color: var(--oogie-blue);
+    color: var(--oogie-blue);
+    box-shadow:
+        0 0 30px var(--oogie-blue),
+        0 0 50px var(--oogie-electric-blue),
+        0 0 70px var(--oogie-purple),
+        inset 0 0 25px rgba(0, 240, 255, 0.3);
 }
 
 .back-button:active {
@@ -46,48 +107,87 @@
     max-width: 600px;
     width: 100%;
     text-align: center;
+    position: relative;
+    z-index: 10;
 }
 
 .game-title {
     font-size: 4rem;
     font-weight: bold;
     margin: 0 0 1rem 0;
-    background: linear-gradient(
-        90deg,
-        #D85050 0%,
-        #E06060 14%,
-        #E88038 28%,
-        #F0A848 42%,
-        #A8C030 57%,
-        #58B850 71%,
-        #40A0D0 85%,
-        #8888D8 100%
-    );
-    background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: pulse 2s ease-in-out infinite;
+    color: var(--oogie-violet);
+    letter-spacing: 8px;
+    text-shadow:
+        0 0 20px var(--oogie-purple),
+        0 0 40px var(--oogie-violet),
+        0 0 60px var(--oogie-blue),
+        0 0 80px var(--oogie-green),
+        0 0 100px var(--oogie-purple);
+    animation: blacklightGlow 4s ease-in-out infinite;
+    font-family: 'Courier New', monospace;
 }
 
-@keyframes pulse {
-    0%, 100% {
-        opacity: 1;
+@keyframes blacklightGlow {
+    0% {
+        color: var(--oogie-violet);
+        text-shadow:
+            0 0 20px var(--oogie-purple),
+            0 0 40px var(--oogie-violet),
+            0 0 60px var(--oogie-blue),
+            0 0 80px var(--oogie-green),
+            0 0 100px var(--oogie-purple);
+    }
+    25% {
+        color: var(--oogie-blue);
+        text-shadow:
+            0 0 20px var(--oogie-blue),
+            0 0 40px var(--oogie-electric-blue),
+            0 0 60px var(--oogie-green),
+            0 0 80px var(--oogie-purple),
+            0 0 100px var(--oogie-blue);
     }
     50% {
-        opacity: 0.8;
+        color: var(--oogie-green);
+        text-shadow:
+            0 0 20px var(--oogie-green),
+            0 0 40px var(--oogie-lime),
+            0 0 60px var(--oogie-blue),
+            0 0 80px var(--oogie-pink),
+            0 0 100px var(--oogie-green);
+    }
+    75% {
+        color: var(--oogie-pink);
+        text-shadow:
+            0 0 20px var(--oogie-red),
+            0 0 40px var(--oogie-pink),
+            0 0 60px var(--oogie-purple),
+            0 0 80px var(--oogie-blue),
+            0 0 100px var(--oogie-pink);
+    }
+    100% {
+        color: var(--oogie-violet);
+        text-shadow:
+            0 0 20px var(--oogie-purple),
+            0 0 40px var(--oogie-violet),
+            0 0 60px var(--oogie-blue),
+            0 0 80px var(--oogie-green),
+            0 0 100px var(--oogie-purple);
     }
 }
 
 .subtitle {
-    color: #FFF;
+    color: var(--oogie-gold);
     font-size: 1.5rem;
     margin: 0 0 3rem 0;
+    letter-spacing: 4px;
+    font-family: 'Courier New', monospace;
+    text-shadow: 0 0 10px var(--oogie-gold);
 }
 
 .start-button {
-    background: #D85050;
-    color: #FFF;
-    border: 3px solid #FFF;
+    background: rgba(10, 10, 10, 0.8);
+    color: var(--oogie-green);
+    border: 3px solid var(--oogie-purple);
     padding: 1rem 3rem;
     font-size: 1.5rem;
     font-family: 'Courier New', monospace;
@@ -95,23 +195,50 @@
     cursor: pointer;
     margin-bottom: 3rem;
     transition: all 0.3s ease;
+    border-radius: 10px;
+    box-shadow:
+        0 0 20px var(--oogie-purple),
+        0 0 30px var(--oogie-violet),
+        inset 0 0 15px rgba(157, 0, 255, 0.2);
+    letter-spacing: 3px;
 }
 
 .start-button:hover {
     transform: scale(1.1);
-    box-shadow: 0 0 20px #D85050;
+    background: rgba(20, 0, 40, 0.9);
+    border-color: var(--oogie-blue);
+    color: var(--oogie-blue);
+    box-shadow:
+        0 0 30px var(--oogie-blue),
+        0 0 50px var(--oogie-electric-blue),
+        0 0 70px var(--oogie-purple),
+        inset 0 0 25px rgba(0, 240, 255, 0.3);
+}
+
+.start-button:active {
+    transform: scale(0.95);
 }
 
 .instructions {
     text-align: left;
     margin-bottom: 2rem;
+    background: rgba(75, 0, 130, 0.3);
+    border: 2px solid var(--oogie-purple);
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow:
+        0 0 20px rgba(157, 0, 255, 0.3),
+        inset 0 0 20px rgba(157, 0, 255, 0.1);
 }
 
 .instructions h2 {
-    color: #FFF;
+    color: var(--oogie-lime);
     font-size: 1.5rem;
     margin-bottom: 1rem;
     text-align: center;
+    letter-spacing: 3px;
+    font-family: 'Courier New', monospace;
+    text-shadow: 0 0 10px var(--oogie-lime);
 }
 
 .instructions ul {
@@ -120,34 +247,38 @@
 }
 
 .instructions li {
-    color: #FFF;
+    color: var(--oogie-gold);
     margin-bottom: 0.5rem;
     font-size: 1rem;
     display: flex;
     align-items: center;
+    font-family: 'Courier New', monospace;
 }
 
 .arrow {
     margin-right: 0.5rem;
-    color: #40A0D0;
+    color: var(--oogie-lime);
 }
 
 kbd {
-    background: #333;
-    color: #FFF;
+    background: rgba(10, 10, 10, 0.8);
+    color: var(--oogie-blue);
     padding: 0.2rem 0.5rem;
     border-radius: 3px;
-    border: 1px solid #666;
+    border: 1px solid var(--oogie-purple);
     font-family: 'Courier New', monospace;
     font-size: 0.9rem;
     display: inline-block;
     margin: 0 0.2rem;
+    box-shadow: 0 0 5px var(--oogie-purple);
 }
 
 .game-info {
     text-align: center;
-    color: #FFF;
+    color: var(--oogie-pink);
     font-size: 1.2rem;
+    font-family: 'Courier New', monospace;
+    text-shadow: 0 0 5px var(--oogie-pink);
 }
 
 .game-info p {
@@ -164,9 +295,9 @@ kbd {
     position: fixed;
     top: 10px;
     left: 212px;
-    background: #D85050;
-    color: #FFF;
-    border: 2px solid #FFF;
+    background: rgba(127, 255, 0, 0.8);
+    color: #000;
+    border: 2px solid var(--oogie-lime);
     padding: 0.5rem 1rem;
     font-size: 1rem;
     font-family: 'Courier New', monospace;
@@ -174,11 +305,17 @@ kbd {
     cursor: pointer;
     z-index: 1000;
     transition: all 0.3s ease;
+    box-shadow: 0 0 10px var(--oogie-lime);
 }
 
 .exit-button:hover {
     transform: scale(1.05);
-    box-shadow: 0 0 10px #D85050;
+    box-shadow: 0 0 20px var(--oogie-lime);
+    background: var(--oogie-lime);
+}
+
+.exit-button:active {
+    transform: scale(0.95);
 }
 
 @media (max-width: 768px) {
