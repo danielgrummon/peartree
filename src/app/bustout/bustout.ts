@@ -66,16 +66,16 @@ export class Bustout implements OnInit, OnDestroy {
   private readonly BRICK_TOP_OFFSET = 60;
   private readonly BRICK_LEFT_OFFSET = 4;
 
-  // Color palette
+  // UV Blacklight Color palette - Oogie Boogie's lair
   private readonly BRICK_COLORS = [
-    '#D85050',    // Red
-    '#E06060',    // Light Red
-    '#E88038',    // Orange
-    '#F0A848',    // Yellow-Orange
-    '#A8C030',    // Yellow-Green
-    '#58B850',    // Green
-    '#40A0D0',    // Blue
-    '#8888D8'     // Light Blue
+    '#FF0055',    // UV Red
+    '#FF00AA',    // UV Pink
+    '#9D00FF',    // UV Purple
+    '#BF00FF',    // UV Violet
+    '#0080FF',    // Electric Blue
+    '#00F0FF',    // UV Blue
+    '#00FF41',    // UV Green
+    '#7FFF00'     // UV Lime
   ];
 
   // Keyboard state
@@ -323,65 +323,99 @@ export class Bustout implements OnInit, OnDestroy {
   }
 
   private draw(): void {
-    // Clear canvas
-    this.ctx.fillStyle = '#000';
-    this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+    // Clear canvas with transparent background
+    this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
 
-    // Draw bricks
+    // Draw bricks with UV glow
     for (const brick of this.bricks) {
       if (brick.active) {
+        // UV glow effect
+        this.ctx.shadowBlur = 15;
+        this.ctx.shadowColor = brick.color;
         this.ctx.fillStyle = brick.color;
         this.ctx.fillRect(brick.x, brick.y, brick.width, brick.height);
-        this.ctx.strokeStyle = '#FFF';
-        this.ctx.lineWidth = 1;
-        this.ctx.strokeRect(brick.x, brick.y, brick.width, brick.height);
+
+        // Inner glow/highlight
+        this.ctx.shadowBlur = 0;
+        this.ctx.strokeStyle = brick.color;
+        this.ctx.lineWidth = 2;
+        this.ctx.strokeRect(brick.x + 1, brick.y + 1, brick.width - 2, brick.height - 2);
       }
     }
 
-    // Draw paddle
-    this.ctx.fillStyle = '#FFF';
+    // Draw paddle with UV glow
+    this.ctx.shadowBlur = 20;
+    this.ctx.shadowColor = '#7FFF00'; // UV Lime
+    this.ctx.fillStyle = '#7FFF00';
     this.ctx.fillRect(this.paddle.x, this.paddle.y, this.paddle.width, this.paddle.height);
+    this.ctx.shadowBlur = 0;
 
-    // Draw balls
+    // Draw balls with UV glow
     for (const ball of this.balls) {
-      this.ctx.fillStyle = '#FFF';
+      this.ctx.shadowBlur = 20;
+      this.ctx.shadowColor = '#00F0FF'; // UV Blue
+      this.ctx.fillStyle = '#00F0FF';
       this.ctx.beginPath();
       this.ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);
       this.ctx.fill();
+      this.ctx.shadowBlur = 0;
     }
 
-    // Draw UI
-    this.ctx.fillStyle = '#FFF';
+    // Draw UI with UV colors
     this.ctx.font = 'bold 24px "Courier New"';
 
-    // Score (top-left)
+    // Score (top-left) - UV Purple
     this.ctx.textAlign = 'left';
+    this.ctx.shadowBlur = 10;
+    this.ctx.shadowColor = '#BF00FF';
+    this.ctx.fillStyle = '#BF00FF';
     this.ctx.fillText(`SCORE: ${this.score()}`, 20, 30);
 
-    // Lives (top-right)
+    // Lives (top-right) - UV Pink
     this.ctx.textAlign = 'right';
+    this.ctx.shadowColor = '#FF00AA';
+    this.ctx.fillStyle = '#FF00AA';
     this.ctx.fillText(`LIVES: ${this.lives()}`, this.canvas.width - 20, 30);
 
-    // Level (top-center)
+    // Level (top-center) - UV Green
     this.ctx.textAlign = 'center';
+    this.ctx.shadowColor = '#00FF41';
+    this.ctx.fillStyle = '#00FF41';
     this.ctx.fillText(`LEVEL: ${this.level()}`, this.canvas.width / 2, 30);
+    this.ctx.shadowBlur = 0;
 
     // Instructions or game over message
     if (!this.gameStarted() && !this.gameOver()) {
       this.ctx.font = 'bold 36px "Courier New"';
+      this.ctx.shadowBlur = 20;
+      this.ctx.shadowColor = '#9D00FF';
+      this.ctx.fillStyle = '#9D00FF';
       this.ctx.fillText('SUPER BUSTOUT', this.canvas.width / 2, this.canvas.height / 2 - 50);
+
       this.ctx.font = 'bold 24px "Courier New"';
+      this.ctx.shadowColor = '#00F0FF';
+      this.ctx.fillStyle = '#00F0FF';
       this.ctx.fillText('Press SPACE to start', this.canvas.width / 2, this.canvas.height / 2 + 20);
+      this.ctx.shadowBlur = 0;
     }
 
     if (this.gameOver()) {
       this.ctx.font = 'bold 48px "Courier New"';
-      this.ctx.fillStyle = '#D85050';
+      this.ctx.shadowBlur = 25;
+      this.ctx.shadowColor = '#FF0055';
+      this.ctx.fillStyle = '#FF0055';
       this.ctx.fillText('GAME OVER', this.canvas.width / 2, this.canvas.height / 2 - 50);
-      this.ctx.fillStyle = '#FFF';
+
       this.ctx.font = 'bold 24px "Courier New"';
+      this.ctx.shadowBlur = 15;
+      this.ctx.shadowColor = '#FFD700';
+      this.ctx.fillStyle = '#FFD700';
       this.ctx.fillText(`Final Score: ${this.score()}`, this.canvas.width / 2, this.canvas.height / 2 + 20);
+
+      this.ctx.shadowColor = '#7FFF00';
+      this.ctx.fillStyle = '#7FFF00';
       this.ctx.fillText('Press R to restart', this.canvas.width / 2, this.canvas.height / 2 + 60);
+      this.ctx.shadowBlur = 0;
     }
   }
 

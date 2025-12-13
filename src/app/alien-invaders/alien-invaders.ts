@@ -498,9 +498,8 @@ export class AlienInvaders implements OnInit, OnDestroy {
     this.ctx.save();
     this.ctx.scale(this.scale, this.scale);
 
-    // Clear canvas
-    this.ctx.fillStyle = '#000000';
-    this.ctx.fillRect(0, 0, this.BASE_WIDTH, this.BASE_HEIGHT);
+    // Clear canvas with transparent background
+    this.ctx.clearRect(0, 0, this.BASE_WIDTH, this.BASE_HEIGHT);
 
     // Draw player
     this.drawPlayer();
@@ -528,14 +527,22 @@ export class AlienInvaders implements OnInit, OnDestroy {
 
     // Draw bullets
     if (this.playerBullet.active) {
-      this.ctx.fillStyle = '#FFFFFF';
+      // Player bullet - UV Green with glow
+      this.ctx.shadowBlur = 15;
+      this.ctx.shadowColor = '#00FF41';
+      this.ctx.fillStyle = '#00FF41';
       this.ctx.fillRect(this.playerBullet.x, this.playerBullet.y, this.playerBullet.width, this.playerBullet.height);
+      this.ctx.shadowBlur = 0;
     }
 
     for (let bullet of this.invaderBullets) {
       if (bullet.active) {
-        this.ctx.fillStyle = '#FFFFFF';
+        // Invader bullets - UV Orange with glow
+        this.ctx.shadowBlur = 12;
+        this.ctx.shadowColor = '#FF6600';
+        this.ctx.fillStyle = '#FF6600';
         this.ctx.fillRect(bullet.x, bullet.y, bullet.width, bullet.height);
+        this.ctx.shadowBlur = 0;
       }
     }
 
@@ -550,7 +557,10 @@ export class AlienInvaders implements OnInit, OnDestroy {
   }
 
   private drawPlayer() {
-    this.ctx.fillStyle = '#00FF00';
+    // UV Lime with glow
+    this.ctx.shadowBlur = 20;
+    this.ctx.shadowColor = '#7FFF00';
+    this.ctx.fillStyle = '#7FFF00';
 
     // Tank base
     this.ctx.fillRect(this.player.x, this.player.y + 20, 52, 12);
@@ -560,16 +570,24 @@ export class AlienInvaders implements OnInit, OnDestroy {
 
     // Tank barrel
     this.ctx.fillRect(this.player.x + 24, this.player.y, 4, 10);
+
+    this.ctx.shadowBlur = 0;
   }
 
   private drawInvader(invader: Invader) {
+    // UV blacklight colors for different invader types
+    let color: string;
     if (invader.type === 'squid') {
-      this.ctx.fillStyle = '#FF00FF';
+      color = '#BF00FF'; // UV Violet
     } else if (invader.type === 'crab') {
-      this.ctx.fillStyle = '#00FF00';
+      color = '#FF00AA'; // UV Pink
     } else {
-      this.ctx.fillStyle = '#FFFFFF';
+      color = '#00F0FF'; // UV Blue
     }
+
+    this.ctx.shadowBlur = 15;
+    this.ctx.shadowColor = color;
+    this.ctx.fillStyle = color;
 
     // Simple invader sprite
     const frame = this.invaderFrame;
@@ -593,39 +611,65 @@ export class AlienInvaders implements OnInit, OnDestroy {
     // Eyes
     this.ctx.fillRect(x + 10, y + 8, 4, 4);
     this.ctx.fillRect(x + w - 14, y + 8, 4, 4);
+
+    this.ctx.shadowBlur = 0;
   }
 
   private drawMotherShip() {
-    this.ctx.fillStyle = '#FF0000';
+    // UV Red with glow
+    this.ctx.shadowBlur = 20;
+    this.ctx.shadowColor = '#FF0055';
+    this.ctx.fillStyle = '#FF0055';
 
     // UFO shape
     this.ctx.fillRect(this.motherShip.x + 8, this.motherShip.y, 32, 8);
     this.ctx.fillRect(this.motherShip.x, this.motherShip.y + 8, 48, 8);
     this.ctx.fillRect(this.motherShip.x + 12, this.motherShip.y + 16, 24, 4);
+
+    this.ctx.shadowBlur = 0;
   }
 
   private drawBarrierSegment(segment: BarrierSegment) {
     const alpha = segment.health / 3;
-    this.ctx.fillStyle = `rgba(0, 255, 0, ${alpha})`;
+
+    // UV Purple barriers with glow
+    this.ctx.shadowBlur = 10;
+    this.ctx.shadowColor = `rgba(157, 0, 255, ${alpha})`;
+    this.ctx.fillStyle = `rgba(157, 0, 255, ${alpha})`;
     this.ctx.fillRect(segment.x, segment.y, segment.width, segment.height);
+
+    this.ctx.shadowBlur = 0;
   }
 
   private drawGameOver() {
-    this.ctx.fillStyle = '#FF0000';
+    // UV Red with intense glow
+    this.ctx.shadowBlur = 30;
+    this.ctx.shadowColor = '#FF0055';
+    this.ctx.fillStyle = '#FF0055';
     this.ctx.font = 'bold 48px "Courier New"';
     this.ctx.textAlign = 'center';
     this.ctx.fillText('GAME OVER', this.BASE_WIDTH / 2, this.BASE_HEIGHT / 2 - 40);
 
-    this.ctx.fillStyle = '#FFFFFF';
+    // UV Gold with glow
+    this.ctx.shadowBlur = 15;
+    this.ctx.shadowColor = '#FFD700';
+    this.ctx.fillStyle = '#FFD700';
     this.ctx.font = '24px "Courier New"';
     this.ctx.fillText('Press R to Restart', this.BASE_WIDTH / 2, this.BASE_HEIGHT / 2 + 20);
+
+    this.ctx.shadowBlur = 0;
   }
 
   private drawPaused() {
-    this.ctx.fillStyle = '#FFFF00';
+    // UV Blue with glow
+    this.ctx.shadowBlur = 25;
+    this.ctx.shadowColor = '#00F0FF';
+    this.ctx.fillStyle = '#00F0FF';
     this.ctx.font = 'bold 48px "Courier New"';
     this.ctx.textAlign = 'center';
     this.ctx.fillText('PAUSED', this.BASE_WIDTH / 2, this.BASE_HEIGHT / 2);
+
+    this.ctx.shadowBlur = 0;
   }
 
   // Audio functions

@@ -45,6 +45,7 @@ export class Snake implements OnInit, OnDestroy {
     this.calculateGrid();
     this.initializeGame();
     this.initAudio();
+    this.startGame();
   }
 
   ngOnDestroy(): void {

@@ -1,40 +1,106 @@
+/* Oogie Boogie Blacklight UV Color Palette */
+:host {
+  --oogie-black: #0a0a0a;
+  --oogie-purple: #9D00FF;
+  --oogie-dark-purple: #6B00B3;
+  --oogie-violet: #BF00FF;
+  --oogie-blue: #00F0FF;
+  --oogie-electric-blue: #0080FF;
+  --oogie-green: #00FF41;
+  --oogie-lime: #7FFF00;
+  --oogie-red: #FF0055;
+  --oogie-pink: #FF00AA;
+  --oogie-gold: #FFD700;
+  --oogie-orange: #FF6600;
+}
+
 .game-container {
   position: relative;
   width: 100vw;
   height: 100vh;
   overflow: hidden;
+  background: radial-gradient(ellipse at center, #1a0033 0%, #000000 100%);
+}
+
+/* UV Blacklight glow effect overlay */
+.game-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    circle at 30% 20%,
+    rgba(157, 0, 255, 0.08) 0%,
+    transparent 50%
+  ),
+  radial-gradient(
+    circle at 70% 80%,
+    rgba(0, 240, 255, 0.06) 0%,
+    transparent 50%
+  ),
+  radial-gradient(
+    circle at 50% 50%,
+    rgba(0, 255, 65, 0.04) 0%,
+    transparent 60%
+  );
+  pointer-events: none;
+  z-index: 1;
+  animation: uvPulse 8s ease-in-out infinite;
+}
+
+@keyframes uvPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
 }
 
 canvas {
   display: block;
-  background: #000000;
+  background: transparent;
   cursor: crosshair;
   width: 100%;
   height: 100%;
+  position: relative;
+  z-index: 2;
 }
 
 .back-button {
   position: absolute;
   top: 20px;
   right: 20px;
+  background: rgba(10, 10, 10, 0.8);
+  color: var(--oogie-green);
+  border: 3px solid var(--oogie-purple);
+  border-radius: 10px;
   padding: 12px 24px;
   font-size: 16px;
   font-weight: bold;
   font-family: 'Courier New', monospace;
-  background: linear-gradient(135deg, #00FF00 0%, #00AA00 100%);
-  color: #000000;
-  border: 3px solid #00FF00;
-  border-radius: 8px;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 0 15px rgba(0, 255, 0, 0.5);
+  box-shadow:
+    0 0 20px var(--oogie-purple),
+    0 0 30px var(--oogie-violet),
+    inset 0 0 15px rgba(157, 0, 255, 0.2);
   letter-spacing: 1px;
   z-index: 10;
 }
 
 .back-button:hover {
   transform: scale(1.05);
-  box-shadow: 0 0 25px rgba(0, 255, 0, 0.8);
+  background: rgba(20, 0, 40, 0.9);
+  border-color: var(--oogie-blue);
+  color: var(--oogie-blue);
+  box-shadow:
+    0 0 30px var(--oogie-blue),
+    0 0 50px var(--oogie-electric-blue),
+    0 0 70px var(--oogie-purple),
+    inset 0 0 25px rgba(0, 240, 255, 0.3);
 }
 
 .back-button:active {
@@ -45,17 +111,22 @@ canvas {
   position: absolute;
   bottom: 20px;
   right: 20px;
-  background: rgba(0, 0, 0, 0.7);
-  border: 2px solid #FFFFFF;
-  border-radius: 5px;
+  background: rgba(75, 0, 130, 0.8);
+  border: 2px solid var(--oogie-purple);
+  border-radius: 10px;
   padding: 15px;
-  color: #FFFFFF;
+  color: var(--oogie-lime);
   font-family: 'Courier New', monospace;
   font-size: 14px;
   pointer-events: none;
   line-height: 1.6;
+  z-index: 10;
+  box-shadow:
+    0 0 20px rgba(157, 0, 255, 0.3),
+    inset 0 0 20px rgba(157, 0, 255, 0.1);
 }
 
 .instructions-box div {
   margin: 2px 0;
+  text-shadow: 0 0 5px var(--oogie-lime);
 }

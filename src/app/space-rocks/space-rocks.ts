@@ -464,20 +464,21 @@ export class SpaceRocks implements OnInit, OnDestroy {
   }
 
   private draw(): void {
-    // Clear canvas
-    this.ctx.fillStyle = '#000000';
-    this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+    // Clear canvas with transparent background
+    this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
 
-    // Draw particles
+    // Draw particles with UV glow
     for (const particle of this.particles) {
       this.ctx.save();
       this.ctx.globalAlpha = particle.life / particle.maxLife;
-      this.ctx.fillStyle = '#FFFFFF';
+      this.ctx.shadowBlur = 10;
+      this.ctx.shadowColor = '#FF6600'; // UV Orange
+      this.ctx.fillStyle = '#FF6600';
       this.ctx.fillRect(particle.pos.x, particle.pos.y, 2, 2);
       this.ctx.restore();
     }
 
-    // Draw asteroids
+    // Draw asteroids with UV glow
     for (const asteroid of this.asteroids) {
       this.ctx.save();
       this.ctx.translate(asteroid.pos.x, asteroid.pos.y);
@@ -494,20 +495,27 @@ export class SpaceRocks implements OnInit, OnDestroy {
       }
       this.ctx.closePath();
 
-      this.ctx.fillStyle = '#8B4513';
+      // UV Purple asteroids with glow
+      this.ctx.shadowBlur = 15;
+      this.ctx.shadowColor = '#9D00FF';
+      this.ctx.fillStyle = '#9D00FF';
       this.ctx.fill();
-      this.ctx.strokeStyle = '#654321';
+      this.ctx.shadowBlur = 0;
+      this.ctx.strokeStyle = '#BF00FF';
       this.ctx.lineWidth = 2;
       this.ctx.stroke();
 
       this.ctx.restore();
     }
 
-    // Draw bullets
-    this.ctx.fillStyle = '#FFFFFF';
+    // Draw bullets with UV glow
+    this.ctx.shadowBlur = 15;
+    this.ctx.shadowColor = '#00FF41'; // UV Green
+    this.ctx.fillStyle = '#00FF41';
     for (const bullet of this.bullets) {
-      this.ctx.fillRect(bullet.pos.x, bullet.pos.y, 2, 2);
+      this.ctx.fillRect(bullet.pos.x - 1, bullet.pos.y - 1, 3, 3);
     }
+    this.ctx.shadowBlur = 0;
 
     // Draw ship
     if (!this.gameOver) {
@@ -515,12 +523,14 @@ export class SpaceRocks implements OnInit, OnDestroy {
       this.ctx.translate(this.ship.pos.x, this.ship.pos.y);
       this.ctx.rotate(this.ship.angle);
 
-      // Draw thrust flame
+      // Draw thrust flame with UV colors
       if (this.ship.thrust) {
         const gradient = this.ctx.createLinearGradient(-this.SHIP_SIZE, 0, -this.SHIP_SIZE * 1.8, 0);
-        gradient.addColorStop(0, '#FFA500');
-        gradient.addColorStop(1, '#FFFF00');
+        gradient.addColorStop(0, '#FF6600'); // UV Orange
+        gradient.addColorStop(1, '#FFD700'); // UV Gold
 
+        this.ctx.shadowBlur = 20;
+        this.ctx.shadowColor = '#FF6600';
         this.ctx.beginPath();
         this.ctx.moveTo(-this.SHIP_SIZE / 2, 0);
         this.ctx.lineTo(-this.SHIP_SIZE * 1.5, -this.SHIP_SIZE / 3);
@@ -529,49 +539,84 @@ export class SpaceRocks implements OnInit, OnDestroy {
         this.ctx.closePath();
         this.ctx.fillStyle = gradient;
         this.ctx.fill();
+        this.ctx.shadowBlur = 0;
       }
 
-      // Draw ship body
+      // Draw ship body with UV Lime glow
+      this.ctx.shadowBlur = 20;
+      this.ctx.shadowColor = '#7FFF00';
       this.ctx.beginPath();
       this.ctx.moveTo(this.SHIP_SIZE, 0);
       this.ctx.lineTo(-this.SHIP_SIZE, -this.SHIP_SIZE / 2);
       this.ctx.lineTo(-this.SHIP_SIZE, this.SHIP_SIZE / 2);
       this.ctx.closePath();
-      this.ctx.fillStyle = '#00FF00';
+      this.ctx.fillStyle = '#7FFF00'; // UV Lime
       this.ctx.fill();
-      this.ctx.strokeStyle = '#00AA00';
+      this.ctx.shadowBlur = 0;
+      this.ctx.strokeStyle = '#00FF41'; // UV Green
       this.ctx.lineWidth = 2;
       this.ctx.stroke();
 
       this.ctx.restore();
     }
 
-    // Draw UI
-    this.ctx.fillStyle = '#FFFFFF';
+    // Draw UI with UV colors
     this.ctx.font = '20px "Courier New", monospace';
+
+    // Score - UV Violet
+    this.ctx.shadowBlur = 10;
+    this.ctx.shadowColor = '#BF00FF';
+    this.ctx.fillStyle = '#BF00FF';
     this.ctx.fillText(`SCORE: ${this.score()}`, 20, 30);
+
+    // Lives - UV Pink
+    this.ctx.shadowColor = '#FF00AA';
+    this.ctx.fillStyle = '#FF00AA';
     this.ctx.fillText(`LIVES: ${this.lives()}`, 20, 60);
+
+    // Level - UV Green
+    this.ctx.shadowColor = '#00FF41';
+    this.ctx.fillStyle = '#00FF41';
     this.ctx.fillText(`LEVEL: ${this.level()}`, 20, 90);
+    this.ctx.shadowBlur = 0;
 
     // Draw game over
     if (this.gameOver) {
-      this.ctx.fillStyle = '#FFFFFF';
       this.ctx.font = '48px "Courier New", monospace';
       this.ctx.textAlign = 'center';
+
+      // UV Red with intense glow
+      this.ctx.shadowBlur = 30;
+      this.ctx.shadowColor = '#FF0055';
+      this.ctx.fillStyle = '#FF0055';
       this.ctx.fillText('GAME OVER', this.canvas.width / 2, this.canvas.height / 2);
+
       this.ctx.font = '24px "Courier New", monospace';
+      this.ctx.shadowBlur = 15;
+      this.ctx.shadowColor = '#FFD700';
+      this.ctx.fillStyle = '#FFD700';
       this.ctx.fillText('Press R to Restart', this.canvas.width / 2, this.canvas.height / 2 + 50);
+      this.ctx.shadowBlur = 0;
       this.ctx.textAlign = 'left';
     }
 
     // Draw paused
     if (this.paused) {
-      this.ctx.fillStyle = '#FFFFFF';
       this.ctx.font = '48px "Courier New", monospace';
       this.ctx.textAlign = 'center';
+
+      // UV Blue with glow
+      this.ctx.shadowBlur = 25;
+      this.ctx.shadowColor = '#00F0FF';
+      this.ctx.fillStyle = '#00F0FF';
       this.ctx.fillText('PAUSED', this.canvas.width / 2, this.canvas.height / 2);
+
       this.ctx.font = '24px "Courier New", monospace';
+      this.ctx.shadowBlur = 15;
+      this.ctx.shadowColor = '#7FFF00';
+      this.ctx.fillStyle = '#7FFF00';
       this.ctx.fillText('Press P to Resume', this.canvas.width / 2, this.canvas.height / 2 + 50);
+      this.ctx.shadowBlur = 0;
       this.ctx.textAlign = 'left';
     }
   }

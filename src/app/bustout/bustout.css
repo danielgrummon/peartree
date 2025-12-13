@@ -1,3 +1,4 @@
+/* Oogie Boogie Blacklight UV Color Palette */
 :host {
     position: fixed;
     top: 0;
@@ -6,6 +7,18 @@
     height: 100vh;
     overflow: hidden;
     display: block;
+    --oogie-black: #0a0a0a;
+    --oogie-purple: #9D00FF;
+    --oogie-dark-purple: #6B00B3;
+    --oogie-violet: #BF00FF;
+    --oogie-blue: #00F0FF;
+    --oogie-electric-blue: #0080FF;
+    --oogie-green: #00FF41;
+    --oogie-lime: #7FFF00;
+    --oogie-red: #FF0055;
+    --oogie-pink: #FF00AA;
+    --oogie-gold: #FFD700;
+    --oogie-orange: #FF6600;
 }
 
 .game-container {
@@ -14,12 +27,54 @@
     display: flex;
     justify-content: center;
     align-items: center;
+    background: radial-gradient(ellipse at center, #1a0033 0%, #000000 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+/* UV Blacklight glow effect overlay */
+.game-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(
+        circle at 30% 20%,
+        rgba(157, 0, 255, 0.08) 0%,
+        transparent 50%
+    ),
+    radial-gradient(
+        circle at 70% 80%,
+        rgba(0, 240, 255, 0.06) 0%,
+        transparent 50%
+    ),
+    radial-gradient(
+        circle at 50% 50%,
+        rgba(0, 255, 65, 0.04) 0%,
+        transparent 60%
+    );
+    pointer-events: none;
+    z-index: 1;
+    animation: uvPulse 8s ease-in-out infinite;
+}
+
+@keyframes uvPulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
 }
 
 canvas {
     display: block;
-    background: #000;
+    background: transparent;
     cursor: none;
     width: 100%;
     height: 100%;
+    position: relative;
+    z-index: 2;
 }

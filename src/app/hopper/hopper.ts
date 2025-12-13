@@ -559,22 +559,21 @@ export class Hopper implements OnInit, OnDestroy {
   }
 
   private render(): void {
-    // Clear canvas
-    this.ctx.fillStyle = '#000000';
-    this.ctx.fillRect(0, 0, this.CANVAS_WIDTH, this.CANVAS_HEIGHT);
+    // Clear canvas with transparency
+    this.ctx.clearRect(0, 0, this.CANVAS_WIDTH, this.CANVAS_HEIGHT);
 
-    // Draw water (rows 3-7, extended upward to touch green)
-    this.ctx.fillStyle = '#0000AA';
+    // Draw water (rows 3-7, extended upward to touch green) - dark UV blue
+    this.ctx.fillStyle = '#004080';
     this.ctx.fillRect(0, 2.25 * this.CELL_SIZE, this.CANVAS_WIDTH, 5 * this.CELL_SIZE + (0.75 * this.CELL_SIZE));
 
-    // Draw grass (rows 0-2 for UI and lily pads, 8, 14)
-    this.ctx.fillStyle = '#00AA00';
+    // Draw grass (rows 0-2 for UI and lily pads, 8, 14) - dark green
+    this.ctx.fillStyle = '#003300';
     this.ctx.fillRect(0, 0, this.CANVAS_WIDTH, 2.25 * this.CELL_SIZE);
     this.ctx.fillRect(0, 8 * this.CELL_SIZE, this.CANVAS_WIDTH, this.CELL_SIZE);
     this.ctx.fillRect(0, 14 * this.CELL_SIZE, this.CANVAS_WIDTH, this.CELL_SIZE);
 
     // Draw road (rows 9-13)
-    this.ctx.fillStyle = '#333333';
+    this.ctx.fillStyle = '#1a0a2e';
     for (let row = 9; row <= 13; row++) {
       this.ctx.fillRect(0, row * this.CELL_SIZE, this.CANVAS_WIDTH, this.CELL_SIZE);
     }
@@ -582,14 +581,14 @@ export class Hopper implements OnInit, OnDestroy {
     // Draw goal slots
     this.drawGoals();
 
-    // Draw logs (with vertical padding)
-    this.ctx.fillStyle = '#8B4513';
+    // Draw logs (with vertical padding) - dark brown
+    this.ctx.fillStyle = '#3d2817';
     this.logs.forEach(log => {
       this.ctx.fillRect(log.x, log.y + 4, log.width, log.height - 8);
     });
 
-    // Draw turtles (with vertical padding)
-    this.ctx.fillStyle = '#228B22';
+    // Draw turtles (with vertical padding) - darker green for night scene
+    this.ctx.fillStyle = '#2d5a3d';
     this.turtles.forEach(turtle => {
       this.ctx.fillRect(turtle.x, turtle.y + 4, turtle.width, turtle.height - 8);
     });
@@ -601,12 +600,14 @@ export class Hopper implements OnInit, OnDestroy {
 
     // Draw cars (with vertical padding)
     this.cars.forEach((car, index) => {
-      this.ctx.fillStyle = index % 2 === 0 ? '#FF0000' : '#FFFF00';
+      const colors = ['#FF0055', '#FF00AA', '#9D00FF', '#BF00FF'];
+      const color = colors[index % colors.length];
+      this.ctx.fillStyle = color;
       this.ctx.fillRect(car.x, car.y + 4, car.width, car.height - 8);
     });
 
-    // Draw frog
-    this.ctx.fillStyle = '#00FF00';
+    // Draw frog - darker lime for night scene
+    this.ctx.fillStyle = '#4d9900';
     this.ctx.fillRect(this.frogX, this.frogY, this.FROG_SIZE, this.FROG_SIZE);
 
     // Draw UI
@@ -637,19 +638,19 @@ export class Hopper implements OnInit, OnDestroy {
       const hasFemaleFrog = this.femaleFrog && this.femaleFrog.active && this.femaleFrog.goalIndex === slot.index;
 
       if (this.goals[slot.index]) {
-        this.ctx.fillStyle = '#00FF00';
+        this.ctx.fillStyle = '#4d9900';
       } else if (alligator?.active) {
         this.ctx.fillStyle = '#006600';
         this.ctx.fillRect(slot.x, slot.y, 96, 48);
         this.drawAlligator(slot.x + 36, slot.y + 12);
         return;
       } else if (hasFemaleFrog) {
-        this.ctx.fillStyle = '#FF69B4';
+        this.ctx.fillStyle = '#FF00AA';
         this.ctx.fillRect(slot.x, slot.y, 96, 48);
 
         // Flashing border when time running low
         if (this.femaleFrog!.timer < 180 && Math.floor(this.femaleFrog!.timer / 10) % 2 === 0) {
-          this.ctx.strokeStyle = '#FFFF00';
+          this.ctx.strokeStyle = '#FFD700';
           this.ctx.lineWidth = 3;
           this.ctx.strokeRect(slot.x, slot.y, 96, 48);
         }
@@ -665,88 +666,106 @@ export class Hopper implements OnInit, OnDestroy {
   }
 
   private drawSnake(snake: Snake): void {
-    // Body
-    this.ctx.fillStyle = '#FF6600';
+    // Body - darker orange-brown for night scene
+    this.ctx.fillStyle = '#8b4513';
     this.ctx.fillRect(snake.x, snake.y + 4, snake.width - 6, 16);
 
-    // Head
-    this.ctx.fillStyle = '#CC3300';
+    // Head - darker red
+    this.ctx.fillStyle = '#8b0000';
     this.ctx.fillRect(snake.x + snake.width - 8, snake.y + 2, 8, 20);
 
-    // Eyes
-    this.ctx.fillStyle = '#FFFF00';
+    // Eyes - bright gold still visible at night
+    this.ctx.fillStyle = '#FFD700';
     this.ctx.fillRect(snake.x + snake.width - 6, snake.y + 6, 2, 2);
     this.ctx.fillRect(snake.x + snake.width - 6, snake.y + 14, 2, 2);
   }
 
   private drawAlligator(x: number, y: number): void {
-    // Body
-    this.ctx.fillStyle = '#2D5016';
+    // Body - darker green for night scene
+    this.ctx.fillStyle = '#1a4d2e';
     this.ctx.fillRect(x, y, 24, 24);
 
     // Eyes
-    this.ctx.fillStyle = '#FFFF00';
+    this.ctx.fillStyle = '#FF0055';
     this.ctx.fillRect(x + 4, y + 4, 4, 4);
     this.ctx.fillRect(x + 16, y + 4, 4, 4);
 
     // Teeth
-    this.ctx.fillStyle = '#FFFFFF';
+    this.ctx.fillStyle = '#00F0FF';
     this.ctx.fillRect(x + 6, y + 18, 3, 4);
     this.ctx.fillRect(x + 15, y + 18, 3, 4);
   }
 
   private drawFemaleFrog(x: number, y: number): void {
     // Body
-    this.ctx.fillStyle = '#FF69B4';
+    this.ctx.fillStyle = '#FF00AA';
     this.ctx.fillRect(x, y, 24, 24);
 
     // Accent
-    this.ctx.fillStyle = '#FFB6C1';
+    this.ctx.fillStyle = '#BF00FF';
     this.ctx.fillRect(x + 6, y + 6, 12, 12);
 
     // Bow
-    this.ctx.fillStyle = '#FF0000';
+    this.ctx.fillStyle = '#FF0055';
     this.ctx.fillRect(x + 8, y + 2, 8, 4);
     this.ctx.fillRect(x + 11, y, 2, 6);
   }
 
   private drawUI(): void {
-    this.ctx.fillStyle = '#FFFFFF';
     this.ctx.font = 'bold 18px "Courier New", monospace';
+
+    // Score - UV Violet
+    this.ctx.fillStyle = '#BF00FF';
     this.ctx.fillText(`SCORE: ${this.score}`, 20, 25);
+
+    // Lives - UV Pink
+    this.ctx.fillStyle = '#FF00AA';
     this.ctx.fillText(`LIVES: ${this.lives}`, this.CANVAS_WIDTH / 2 - 60, 25);
+
+    // Level - UV Green
+    this.ctx.fillStyle = '#00FF41';
     this.ctx.fillText(`LEVEL: ${this.level}`, this.CANVAS_WIDTH - 150, 25);
   }
 
   private drawGameOver(): void {
-    this.ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
+    this.ctx.fillStyle = 'rgba(10, 0, 20, 0.85)';
     this.ctx.fillRect(0, 0, this.CANVAS_WIDTH, this.CANVAS_HEIGHT);
 
-    this.ctx.fillStyle = '#FF0000';
+    // Game Over text - UV Red
+    this.ctx.fillStyle = '#FF0055';
     this.ctx.font = 'bold 48px "Courier New", monospace';
     this.ctx.textAlign = 'center';
     this.ctx.fillText('GAME OVER', this.CANVAS_WIDTH / 2, this.CANVAS_HEIGHT / 2 - 40);
 
-    this.ctx.fillStyle = '#FFFFFF';
+    // Final Score - UV Gold
+    this.ctx.fillStyle = '#FFD700';
     this.ctx.font = '24px "Courier New", monospace';
     this.ctx.fillText(`Final Score: ${this.score}`, this.CANVAS_WIDTH / 2, this.CANVAS_HEIGHT / 2 + 20);
+
+    // Press ENTER - UV Blue
+    this.ctx.fillStyle = '#00F0FF';
     this.ctx.fillText('Press ENTER to restart', this.CANVAS_WIDTH / 2, this.CANVAS_HEIGHT / 2 + 60);
 
     this.ctx.textAlign = 'left';
   }
 
   private drawGameWon(): void {
-    this.ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
+    this.ctx.fillStyle = 'rgba(10, 0, 20, 0.85)';
     this.ctx.fillRect(0, 0, this.CANVAS_WIDTH, this.CANVAS_HEIGHT);
 
-    this.ctx.fillStyle = '#00FF00';
+    // You Win text - darker lime for night scene
+    this.ctx.fillStyle = '#4d9900';
     this.ctx.font = 'bold 48px "Courier New", monospace';
     this.ctx.textAlign = 'center';
     this.ctx.fillText('YOU WIN!', this.CANVAS_WIDTH / 2, this.CANVAS_HEIGHT / 2 - 40);
 
-    this.ctx.fillStyle = '#FFFFFF';
+    // Final Score - UV Gold
+    this.ctx.fillStyle = '#FFD700';
     this.ctx.font = '24px "Courier New", monospace';
     this.ctx.fillText(`Final Score: ${this.score}`, this.CANVAS_WIDTH / 2, this.CANVAS_HEIGHT / 2 + 20);
+
+    // Press ENTER - UV Blue
+    this.ctx.fillStyle = '#00F0FF';
     this.ctx.fillText('Press ENTER to restart', this.CANVAS_WIDTH / 2, this.CANVAS_HEIGHT / 2 + 60);
 
     this.ctx.textAlign = 'left';
